@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <title>Resume Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F4F4F4;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background-color: #1e1e1e;
+      color: #e6e6e6;
+    }
+    body.dark-mode .card {
+      background-color: #2b2b2b;
+      color: #fff;
+    }
+    body.dark-mode #mySidebar {
+      background-color: #2b2b2b;
+    }
+    body.dark-mode #topMenu {
+      background-color: #3a3a3a;
+    }
+    body.dark-mode a { color: #9cc3ff; }
+
+    /* Sidebar */
+    #mySidebar {
+      background-color: #E6E6E6;
+      padding-top: 15px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+
+    /* Main content */
+    #mainContent {
+      margin-left: 270px;
+      padding: 80px 30px;
+      transition: 0.3s;
+    }
+    .sidebar-hidden #mainContent {
+      margin-left: 0;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Menu */
+    #topMenu {
+      position: fixed;
+      top: 0;
+      left: 270px;
+      right: 0;
+      height: 60px;
+      background-color: #DADADA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    #topMenu button {
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    #topMenu button:hover {
+      transform: scale(1.05);
+      background-color: #bfbfbf !important;
+    }
+
+    /* Dark mode button */
+    #darkToggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      z-index: 20;
+    }
+
+.activity-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.activity-card {
+    width: 200px;
+    height: 250px;
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.activity-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-back {
+    background-color: #f8f8f8;
+    color: #333;
+    transform: rotateY(180deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+   
+    @media (max-width: 800px) {
+      #mainContent { margin-left: 0; padding-top: 120px; }
+      #topMenu { left: 0; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="w3-sidebar w3-bar-block" style="width:270px;" id="mySidebar">
+  <button class="w3-bar-item w3-button w3-right w3-small" onclick="toggleSidebar()">✖</button>
+
+  <div class="w3-center w3-padding">
+    <img src="ainipassport.jpg" style="width:55%; border-radius:50%; box-shadow:0 2px 5px rgba(0,0,0,0.3);">
+    <h4><b>NURUL AINI BINTI MUHAMAD NAZRI</b></h4>
+    <p>Bachelor of Information Science Library Management</p>
+  </div>
+
+  <div class="w3-padding">
+    <h5><b>Contact</b></h5>
+    <p>📧 nazrinurulaini@gmail.com</p>
+    <p>📞 016-4769554</p>
+    <p>📍 Pasir Puteh, Kelantan</p>
+  </div>
+  <hr>
+
+  <div class="w3-padding">
+    <h5><b>Social</b></h5>
+    <a href="https://www.instagram.com/aini_lovers03?igsh=MzJlZ2VmbnJqdW45" target="_blank"><img src="Insta.jpg" alt="Instagram" style="width:42px;height:42px;"></a>
+<a href="https://www.tiktok.com/@aini_lovers2410?_r=1&_t=ZS-927K16BCuQM" target="_blank"><img src="tt.jpg" alt="TikTok" style="width:42px;height:42px;"></a>
+  </div>
+</div>
+
+<!-- TOP MENU -->
+<div id="topMenu">
+  <button class="w3-button w3-grey" onclick="openSection('home')">Home</button>
+  <button class="w3-button w3-grey" onclick="openSection('about')">About</button>
+  <button class="w3-button w3-grey" onclick="openSection('education')">Education</button>
+  <button class="w3-button w3-grey" onclick="openSection('skills')">Skills</button>
+  <button class="w3-button w3-grey" onclick="openSection('cert')">Certificates</button>
+  <button class="w3-button w3-grey" onclick="openSection('experience')">Experience</button>
+</div>
+
+<!-- OPEN BUTTON MOBILE -->
+<button id="openBtn" class="w3-button w3-grey w3-large" style="display:none; position:fixed; top:10px; left:10px; z-index:10;" onclick="toggleSidebar()">☰</button>
+
+<!-- DARK MODE BUTTON -->
+<button id="darkToggle" class="w3-button w3-dark-grey" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+  <div id="home" class="section card" style="display:block;">
+
+    <h2>Home</h2>
+<div style="
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    ">
+
+    <!-- YOUR PHOTO (round) -->
+    <img src="ainihome.jpg" 
+         style="
+           width: 180px;
+           height: 180px;
+           object-fit: cover;
+           border-radius: 50%;
+           box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+         " 
+         alt="My Photo">
+
+    <p style="flex: 1;">Welcome to my personal resume website. The aims for this website design is to showcase my academic journey, skills, achievements, and professional experience as a Bachelor of Information Science Library Management student. This site reflects my passion for information organization, user services, and continuous learning, while also providing a clear overview of my strengths, values, and career goals. Thank you for visiting, and I hope this platform offers meaningful insight into my abilities and the potential I can bring to future professional opportunities.</p>
+ </div>
+</div>
+
+  <div id="about" class="section card" style="display:none;">
+    <h2>About Me</h2>
+
+<center><video width="500" height="240" controls>
+	<source src="videoaini.mp4" type="video/mp4"></center></video>
+
+    <p>I am a UiTM Kedah student pursuing a Bachelor of Information Science Library Management, with a current CGPA of 3.03. As the eldest of five siblings from Pasir Puteh, Kelantan, I have developed a strong sense of responsibility and leadership. Skilled in cataloguing, organization, and communication. In my free time, I enjoy long-distance running and racewalking, as well as reading to expand my knowledge. I also have a playful and creative side, demonstrated by my ability to spin a ball on my finger that can be reflecting my focus and dexterity skills that complement my professional and personal pursuits.</p>
+
+
+       <h2>My Activity</h2>
+<div class="activity-grid">
+        
+        <div class="activity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="activity1.jpg" alt="Activity 1">
+                </div>
+                <div class="card-back">
+<p>Programme SULAM x SK JALAN PEGAWAi with KCDIM260 November 2025.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="activity2.jpg" alt="Activity 2">
+                </div>
+                <div class="card-back">
+<p>Joining Bakti Madani with Komander Kesatria UiTM Kedah October 2025.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="kkec25.jpg" alt="Activity 2">
+                </div>
+                <div class="card-back">
+                <p>Extreme Outdoor Challenge with Komander Kesatria UiTM SeMalaysia October 2025.</p>
+                </div>
+            </div>
+        </div>
+
+	<div class="activity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="kawad.jpg" alt="Activity 2">
+                </div>
+                <div class="card-back">
+                <p>Participated in Kawad Kemerdekaan in Dataran Medan 31 October 2024.</p>
+                </div>
+            </div>
+        </div>
+
+	<div class="activity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="kkec24.jpg" alt="Activity 2">
+                </div>
+                <div class="card-back">
+                <p>Participated in Komander Kesatria Endurance Challenge 2024.</p>
+                </div>
+            </div>
+        </div>
+
+<div class="activity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="mssm.jpg" alt="Activity 2">
+                </div>
+                <div class="card-back">
+                <p>Participated in Majlis Sukan Sekolah Malaysia (MSSM) in Racewalk 5km.</p>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+	
+   </div>
+
+
+
+  <div id="education" class="section card" style="display:none;">
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Table with Certificates</title>
+
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+  }
+
+  h2 {
+    text-align: center;
+    color: #555;
+    margin-top: 30px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+    background-color: #e0e0e0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #b0b0b0;
+    color: #fff;
+  }
+
+  tr:nth-child(even) {
+    background-color: #d6d6d6;
+  }
+
+  tr:hover {
+    background-color: #c0c0c0;
+  }
+
+  /* Keep table text black in dark mode */
+  @media (prefers-color-scheme: dark) {
+    table, table th, table td {
+      color: #000;
+    }
+  }
+
+  /* Hover enlarge small images */
+  td img {
+    width: 100px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+
+  td img:hover {
+    transform: scale(1.15);
+  }
+
+  /* Popup large certificate */
+  #popupCert {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    background: rgba(0,0,0,0.6);
+  }
+
+  #popupCert img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 10px;
+  }
+
+  /* Mobile */
+  @media screen and (max-width: 600px) {
+    table, th, td {
+      display: block;
+      width: 100%;
+    }
+    td img {
+      width: 80px;
+    }
+  }
+</style>
+
+<h2>Education</h2>
+
+<table>
+  <tr>
+    <th>Institution</th>
+    <th>Qualification</th>
+    <th>CGPA / PNGK</th>
+    <th>Certificate</th>
+  </tr>
+  <tr>
+    <td>UiTM Sungai Petani</td>
+    <td>Bachelor of Information Science Library Management</td>
+    <td>3.03</td>
+    <td><img src="sem4.jpg" onclick="showPopupCert(this.src)"></td>
+  </tr>
+  <tr>
+    <td>STPM – SMK Cherang Ruku</td>
+    <td>STPM</td>
+    <td>3.00</td>
+    <td><img src="stpm.jpg" onclick="showPopupCert(this.src)"></td>
+  </tr>
+  <tr>
+    <td>SPM – SMK Cherang Ruku</td>
+    <td>Science Computer</td>
+    <td>5A</td>
+    <td><img src="spm.jpg" onclick="showPopupCert(this.src)"></td>
+  </tr>
+</table>
+
+<!-- Popup certificate viewer -->
+<div id="popupCert" onclick="closeCert()">
+  <img id="popupCertImg">
+</div>
+
+</div>
+
+<script>
+function showPopupCert(src) {
+  document.getElementById("popupCertImg").src = src;
+  document.getElementById("popupCert").style.display = "flex";
+}
+
+function closeCert() {
+  document.getElementById("popupCert").style.display = "none";
+}
+</script>
+
+
+  <div id="skills" class="section card" style="display:none;">
+    <h2>Skills</h2>
+    <h4><b>Skills</b></h4>
+    
+
+<ul>
+<li>Team-oriented</li>
+<li>Interpersonal</li>
+<li>Adaptability</li>
+<li>Energetic</li></ul>
+
+    <h4><b>Languages</b></h4>
+    <ul>
+      <li>Malay (Native)</li>
+      <li>English (Basic)</li>
+      <li>Mandarin (Beginner)</li>
+    </ul>
+  </div>
+
+  <div id="cert" class="section card" style="display:none;">
+    <h2>Certificates & Achievements</h2>
+<ul>
+<li>Annual Athlete Award (2020)</li>
+<li>Komander Kesatria UiTM (2024)</li>
+</ul>
+
+
+<!-- Interactive Certificate Gallery -->
+<h3>Certificate Gallery</h3>
+<div class="w3-row-padding">
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate1.jpg" onclick="openModal('Certificate1.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate2.jpg" onclick="openModal('Certificate2.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate7.jpg" onclick="openModal('Certificate7.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-row-padding">
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate3.jpg" onclick="openModal('Certificate3.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate5.jpg" onclick="openModal('Certificate5.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate6.jpg" onclick="openModal('Certificate6.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate4.jpg" onclick="openModal('Certificate4.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate8.jpg" onclick="openModal('Certificate8.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+<div class="w3-third w3-margin-bottom">
+<img src="Certificate10.jpg" onclick="openModal('Certificate10.jpg')" class="w3-hover-opacity" style="width:60%; border-radius:8px; cursor:pointer;">
+</div>
+
+
+
+</div>
+</div>
+</div>
+
+
+<!-- Modal for certificate preview -->
+<div id="imgModal" class="w3-modal" style="display:none;">
+<div class="w3-modal-content w3-animate-zoom" style="max-width:900px; position:center;">
+<button class="w3-button w3-display-topright" style="position:absolute; right:10px; top:10px; z-index:5;" onclick="closeModal()">✖</button>
+<div style="padding:16px;">
+<img id="modalImg" style="width:100%; border-radius:10px; display:block;">
+</div>
+</div>
+</div>
+
+
+<script>
+function openModal(src) {
+var modal = document.getElementById('imgModal');
+var modalImg = document.getElementById('modalImg');
+modalImg.src = src;
+modal.style.display = 'block';
+
+
+// prevent clicks on image from closing modal
+modal.querySelector('.w3-modal-content').addEventListener('click', function(event){
+event.stopPropagation();
+});
+}
+
+
+function closeModal() {
+var modal = document.getElementById('imgModal');
+var modalImg = document.getElementById('modalImg');
+modal.style.display = 'none';
+// clear src to stop large memory usage
+modalImg.src = '';
+}
+
+
+// clicking outside modal content closes it
+document.getElementById('imgModal').addEventListener('click', function(){ closeModal(); });
+</script>
+
+  <div id="experience" class="section card" style="display:none;">
+    <h2>Working Experience</h2>
+    <h4><b>Customer Service Assistant (CSA)</b></h4>
+    <p>Gas Station (Jan 2023 – Jun 2023)</p>
+    <ul>
+      <li>Pump attendance</li>
+      <li>Cashier duties</li>
+      <li>Customer service support</li>
+    </ul>
+    <h4><b>House Keeping</b></h4>
+    <p>Part Time(Jan 2023 – Now)</p>
+    <ul>
+      <li>Cleaning Houses</li>
+      <li>Checking houses condition</li>
+      <li>Keeping store and houses necessity enough</li>
+    </ul>
+
+  </div>
+
+</div>
+
+<script>
+function openSection(arg) {
+  var sections = document.getElementsByClassName("section");
+  for (var i = 0; i < sections.length; i++) {
+    sections[i].style.display = "none";
+  }
+  document.getElementById(arg).style.display = "block";
+  toggleSidebar('close');
+}
+
+function toggleSidebar(forceClose) {
+  var sidebar = document.getElementById("mySidebar");
+  var openBtn = document.getElementById("openBtn");
+
+  if (forceClose === 'close') {
+    sidebar.style.display = "none";
+    openBtn.style.display = "block";
+    document.body.classList.add("sidebar-hidden");
+    return;
+  }
+
+  if (sidebar.style.display === "none") {
+    sidebar.style.display = "block";
+    openBtn.style.display = "none";
+    document.body.classList.remove("sidebar-hidden");
+  } else {
+    sidebar.style.display = "none";
+    openBtn.style.display = "block";
+    document.body.classList.add("sidebar-hidden");
+  }
+}
+
+function toggleDarkMode() {
+document.body.classList.toggle('dark-mode');
+}
+</script>
+
+
+ <!-- Floating Music Button -->
+<button id="musicBtn" class="w3-button" onclick="toggleMusic()"
+style="position:fixed; bottom:65px; right:85px; z-index:50; background:#b3b3b3; color:#000; border-radius:10%; width50px; height:50px; box-shadow:0 4px 10px rgba(0,0,0,0.3); font-size:26px;">
+🎵
+</button>
+
+
+ <!-- Hidden Audio Player -->
+<audio id="bgMusic" loop>
+<source src="really really Winner.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+var music = document.getElementById("bgMusic");
+var btn = document.getElementById("musicBtn");
+var isPlaying = false;
+
+
+function toggleMusic() {
+if (!isPlaying) {
+music.play();
+isPlaying = true;
+btn.style.background = "#6e6e6e";
+btn.innerHTML = "🔊";
+} else {
+music.pause();
+isPlaying = false;
+btn.style.background = "#b3b3b3";
+btn.innerHTML = "🎵";
+}
+}
+</script>
+
+</body>
+</html>
